@@ -1,0 +1,176 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Configure and build TEC Jacket Firmware",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -Command \"$env:IDF_PATH='C:/Users/Dev/esp/v5.3/esp-idf'; $output = py -3 'C:/Users/Dev/esp/v5.3/esp-idf/tools/idf_tools.py' export --format key-value; foreach ($line in $output) { if ($line -match '^([^=]+)=(.*)$') { if ($matches[1] -eq 'PATH') { $env:PATH = $matches[2] + ';' + $env:PATH } else { Set-Item -Path \\\"Env:$($matches[1])\\\" -Value $matches[2] } } }; cmake -S . -B build -G Ninja; cmake --build build\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Install ESP-IDF Python deps",
+			"type": "shell",
+			"command": "py -3 -m pip install -r C:/Users/Dev/esp/v5.3/esp-idf/tools/requirements/requirements.core.txt && py -3 -m pip show idf-component-manager",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Install ESP-IDF Python deps",
+			"type": "shell",
+			"command": "py -3 -m pip install -r C:/Users/Dev/esp/v5.3/esp-idf/tools/requirements/requirements.core.txt; py -3 -m pip show idf-component-manager",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Install ESP-IDF Python deps",
+			"type": "shell",
+			"command": "cmd /d /c \"py -3 -m pip install -r C:/Users/Dev/esp/v5.3/esp-idf/tools/requirements/requirements.core.txt && py -3 -m pip show idf-component-manager\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Check pip",
+			"type": "shell",
+			"command": "py -3 -m pip --version",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Install idf-component-manager",
+			"type": "shell",
+			"command": "py -3 -m pip install idf-component-manager",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Configure and build with ESP-IDF env",
+			"type": "shell",
+			"command": "cmd /d /c \"set IDF_PATH=C:/Users/Dev/esp/v5.3/esp-idf && py -3 C:/Users/Dev/esp/v5.3/esp-idf/tools/idf_tools.py export --format key-value > env.txt && for /f \\\"tokens=1,* delims==\\\" %a in (env.txt) do @if /I \\\"%a\\\"==\\\"PATH\\\" set PATH=%b;%PATH% && cmake -S . -B build -G Ninja && cmake --build build\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Test export script",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File \"C:/Users/Dev/esp/v5.3/esp-idf/export.ps1\"; Get-Command xtensa-esp32-elf-gcc",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Inspect export PATH",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File \"C:/Users/Dev/esp/v5.3/esp-idf/export.ps1\"; echo $env:PATH; echo $LASTEXITCODE",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Check idf_tools export output",
+			"type": "shell",
+			"command": "py -3 C:/Users/Dev/esp/v5.3/esp-idf/tools/idf_tools.py export --format key-value | Select-Object -First 5",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Configure and build within same PowerShell",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command \"& { $output = py -3 'C:/Users/Dev/esp/v5.3/esp-idf/tools/idf_tools.py' export --format key-value; foreach ($line in $output) { if ($line -match '^([^=]+)=(.*)$') { if ($matches[1] -eq 'PATH') { $env:PATH = $matches[2] + ';' + $env:PATH } else { Set-Item -Path \\\"Env:$($matches[1])\\\" -Value $matches[2] } } }; cmake -S . -B build -G Ninja; cmake --build build }\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Build TEC Jacket Firmware",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File build_with_idf.ps1",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Install ESP-IDF Python requirements",
+			"type": "shell",
+			"command": "py -3 -m pip install -r C:/Users/Dev/esp/v5.3/esp-idf/tools/requirements/requirements.core.txt",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Verify kconfgen",
+			"type": "shell",
+			"command": "py -3 -m pip show kconfgen; py -3 -m kconfgen --help | Select-Object -First 5",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Test kconfgen import",
+			"type": "shell",
+			"command": "python -c \"import sys; print(sys.executable); print(sys.path[:3]); import kconfgen; print(kconfgen.__file__)\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Check py executable",
+			"type": "shell",
+			"command": "py -3 -c \"print(123)\"",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Rebuild after Python deps install",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File build_with_idf.ps1",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Rebuild after source fixes",
+			"type": "shell",
+			"command": "powershell -ExecutionPolicy Bypass -File build_with_idf.ps1",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		},
+		{
+			"label": "Remove temporary build helper",
+			"type": "shell",
+			"command": "Remove-Item build_with_idf.ps1 -Force",
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			]
+		}
+	]
+}

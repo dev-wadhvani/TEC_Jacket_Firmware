@@ -1,0 +1,62 @@
+# ================================================================
+# sdkconfig.defaults
+# Default configuration for TEC Cooling Jacket ESP-IDF v5.3
+# Exact match to Arduino behavior + our modular firmware
+# ================================================================
+
+# ------------------- Basic Settings -------------------
+CONFIG_ESP32_DEFAULT_CPU_FREQ_240=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# ------------------- Flash Size (most dev boards are 4MB) -------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# ------------------- WiFi -------------------
+CONFIG_ESP_WIFI_ENABLED=y
+CONFIG_ESP_WIFI_STA_SUPPORT=y
+CONFIG_ESP_WIFI_AP_SUPPORT=n
+
+# ------------------- Networking & HTTP -------------------
+CONFIG_ESP_NETIF_TCPIP_ADAPTER=n
+CONFIG_ESP_NETIF_LWIP=y
+CONFIG_ESP_HTTP_CLIENT_ENABLE=y
+
+# ------------------- NVS (required for WiFi) -------------------
+CONFIG_NVS_ENCRYPTION=n
+
+# ------------------- ADC (Battery Monitoring) -------------------
+CONFIG_ADC_SUPPORTED=y
+CONFIG_ADC1_ENABLE=y
+
+# ------------------- I2C (OLED) -------------------
+CONFIG_I2C_ENABLE=y
+
+# ------------------- OneWire + DS18B20 -------------------
+CONFIG_ONEWIRE_BUS_ENABLE=y
+CONFIG_DS18B20_ENABLE=y
+CONFIG_RMT_ENABLE=y
+
+# ------------------- esp_timer -------------------
+CONFIG_ESP_TIMER_ENABLE=y
+
+# ------------------- Logging (same as Arduino Serial) -------------------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_COLORS=y
+
+# ------------------- FreeRTOS -------------------
+CONFIG_FREERTOS_UNICORE=n
+CONFIG_FREERTOS_CORETIMER_0=y
+CONFIG_FREERTOS_TICK_SUPPORT_CORETIMER=y
+
+# ------------------- Disable unused features (save flash/RAM) -------------------
+CONFIG_BT_ENABLED=n
+CONFIG_BLUEDROID_ENABLED=n
+CONFIG_CLASSIC_BT_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=n
+CONFIG_ESP_PHY_ENABLE_USB=n
+CONFIG_ESP32_SPIRAM_SUPPORT=n
+
+# ------------------- UART (for debug output) -------------------
+CONFIG_ESP_CONSOLE_UART=y
+CONFIG_ESP_CONSOLE_UART_NUM=0
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
